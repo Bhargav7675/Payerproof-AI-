@@ -1,0 +1,15 @@
+Denial Letter — Synthetic Case PP-001
+
+Payer: Acme Health Plan
+Provider: Riverbend Orthopedics
+Claim Amount: $1,250.00
+Date of Service: 2025-11-02
+CPT: 72148
+ICD: M54.5
+
+Denial Reason: Medical necessity not established
+
+The requested MRI Lumbar Spine is denied because documentation does not demonstrate that conservative therapy was completed for at least six weeks, and no red-flag symptoms are documented.
+
+Appeal Deadline: 2026-02-15
+Patient Responsibility: $0.00 (pending appeal)

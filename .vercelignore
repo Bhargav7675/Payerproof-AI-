@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.uploads
+.next
+node_modules
+.agents
+.claude
+.windsurf
+skills-lock.json

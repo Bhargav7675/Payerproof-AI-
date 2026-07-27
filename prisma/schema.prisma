@@ -1,0 +1,520 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum OrgRole {
+  billing_specialist
+  rcm_manager
+  patient_advocate
+  admin
+  ai_ops
+  break_glass
+}
+
+enum ClaimStatus {
+  draft
+  pre_submit
+  submitted
+  denied
+  appeal_ready
+  under_review
+  closed
+}
+
+enum RiskLevel {
+  low
+  medium
+  high
+  human_review_needed
+}
+
+enum ReviewStatus {
+  pending
+  in_review
+  approved
+  rejected
+  needs_changes
+}
+
+enum DocumentType {
+  claim_form
+  eob
+  denial_letter
+  payer_policy
+  prior_authorization
+  clinical_note
+  other
+}
+
+enum AgentName {
+  intake
+  coding
+  policy_retrieval
+  medical_necessity
+  financial_risk
+  appeal
+  patient_explanation
+  verifier
+  audit
+  denial_prediction
+}
+
+enum AgentRunStatus {
+  pending
+  running
+  completed
+  failed
+}
+
+enum NecessityLevel {
+  supported
+  weak
+  unsupported
+  conflict
+}
+
+enum QueuePriority {
+  low
+  medium
+  high
+  critical
+}
+
+enum WorkItemStatus {
+  open
+  assigned
+  in_progress
+  blocked
+  done
+  cancelled
+}
+
+enum PriorAuthStatus {
+  draft
+  submitted
+  approved
+  denied
+  pending_info
+}
+
+enum OutcomeStatus {
+  pending
+  won
+  lost
+  partial
+  withdrawn
+}
+
+model Organization {
+  id              String            @id @default(cuid())
+  clerkOrgId      String?           @unique
+  name            String
+  slug            String            @unique
+  hipaaMode       Boolean           @default(false)
+  ssoEnabled      Boolean           @default(false)
+  retentionDays   Int               @default(2555)
+  settings        Json?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  deletedAt       DateTime?
+  memberships     Membership[]
+  facilities      Facility[]
+  claimCases      ClaimCase[]
+  policies        PolicyDocument[]
+  auditEvents     AuditEvent[]
+  featureFlags    FeatureFlag[]
+  workItems       WorkQueueItem[]
+  priorAuths      PriorAuthCase[]
+  feedback        HumanFeedback[]
+  outcomes        AppealOutcome[]
+  integrations    IntegrationConfig[]
+  siemEvents      SiemEvent[]
+}
+
+model Facility {
+  id             String       @id @default(cuid())
+  organizationId String
+  name           String
+  npi            String?
+  externalId     String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  deletedAt      DateTime?
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  claimCases     ClaimCase[]
+  priorAuths     PriorAuthCase[]
+
+  @@index([organizationId])
+}
+
+model User {
+  id            String          @id @default(cuid())
+  clerkUserId   String?         @unique
+  email         String          @unique
+  name          String
+  mfaEnabled    Boolean         @default(false)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  deletedAt     DateTime?
+  memberships   Membership[]
+  createdCases  ClaimCase[]     @relation("CaseCreator")
+  reviewedCases ClaimCase[]     @relation("CaseReviewer")
+  assignedWork  WorkQueueItem[] @relation("WorkAssignee")
+  auditEvents   AuditEvent[]
+  feedback      HumanFeedback[]
+}
+
+model Membership {
+  id             String       @id @default(cuid())
+  organizationId String
+  userId         String
+  role           OrgRole      @default(billing_specialist)
+  maxClaimAmount Float?
+  allowedPayers  String[]     @default([])
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  user           User         @relation(fields: [userId], references: [id])
+
+  @@unique([organizationId, userId])
+  @@index([organizationId])
+}
+
+model FeatureFlag {
+  id             String       @id @default(cuid())
+  organizationId String
+  key            String
+  enabled        Boolean      @default(false)
+  config         Json?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  @@unique([organizationId, key])
+}
+
+model ClaimCase {
+  id                   String              @id @default(cuid())
+  organizationId       String
+  facilityId           String?
+  createdById          String
+  reviewedById         String?
+  payerName            String
+  providerName         String
+  claimAmount          Float
+  claimStatus          ClaimStatus         @default(draft)
+  denialReason         String?
+  denialCategory       String?
+  icdCodes             String[]            @default([])
+  cptCodes             String[]            @default([])
+  riskScore            Float?
+  riskLevel            RiskLevel?
+  denialProbability    Float?
+  reviewStatus         ReviewStatus        @default(pending)
+  humanReviewRequired  Boolean             @default(false)
+  reliabilityScore     Float?
+  missingDocuments     String[]            @default([])
+  primaryIssue         String?
+  patientExplanation   String?
+  financialSummary     Json?
+  medicalNecessity     NecessityLevel?
+  slaDueAt             DateTime?
+  assignedToId         String?
+  fhirPatientId        String?
+  fhirEncounterId      String?
+  clearinghouseRef     String?
+  deletedAt            DateTime?
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+  organization         Organization        @relation(fields: [organizationId], references: [id])
+  facility             Facility?           @relation(fields: [facilityId], references: [id])
+  createdBy            User                @relation("CaseCreator", fields: [createdById], references: [id])
+  reviewedBy           User?               @relation("CaseReviewer", fields: [reviewedById], references: [id])
+  documents            ClaimDocument[]
+  extractedData        ExtractedClaimData?
+  evidenceChunks       EvidenceChunk[]
+  agentRuns            AgentRun[]
+  verification         VerificationResult?
+  appealDrafts         AppealDraft[]
+  auditEvents          AuditEvent[]
+  workItems            WorkQueueItem[]
+  feedback             HumanFeedback[]
+  outcomes             AppealOutcome[]
+
+  @@index([organizationId, createdAt])
+  @@index([organizationId, riskLevel])
+  @@index([organizationId, humanReviewRequired])
+  @@index([organizationId, slaDueAt])
+  @@index([facilityId])
+}
+
+model ClaimDocument {
+  id           String          @id @default(cuid())
+  claimCaseId  String
+  documentType DocumentType    @default(other)
+  fileName     String
+  mimeType     String?
+  fileUrl      String?
+  storageKey   String?
+  textContent  String?
+  phiClass     String          @default("synthetic")
+  metadata     Json?
+  uploadedAt   DateTime        @default(now())
+  deletedAt    DateTime?
+  claimCase    ClaimCase       @relation(fields: [claimCaseId], references: [id], onDelete: Cascade)
+  evidence     EvidenceChunk[]
+
+  @@index([claimCaseId])
+}
+
+model ExtractedClaimData {
+  id                    String    @id @default(cuid())
+  claimCaseId           String    @unique
+  icdCodes              String[]  @default([])
+  cptCodes              String[]  @default([])
+  dateOfService         String?
+  patientResponsibility Float?
+  payerReason           String?
+  appealDeadline        String?
+  confidenceScore       Float?
+  rawJson               Json?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  claimCase             ClaimCase @relation(fields: [claimCaseId], references: [id], onDelete: Cascade)
+}
+
+model PolicyDocument {
+  id             String          @id @default(cuid())
+  organizationId String?
+  title          String
+  payerName      String
+  effectiveDate  String?
+  expirationDate String?
+  version        Int             @default(1)
+  isCurrent      Boolean         @default(true)
+  sourcePath     String?
+  content        String
+  isGlobal       Boolean         @default(false)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  deletedAt      DateTime?
+  organization   Organization?   @relation(fields: [organizationId], references: [id])
+  chunks         PolicyChunk[]
+  versions       PolicyVersion[]
+
+  @@index([organizationId])
+  @@index([payerName])
+  @@index([payerName, isCurrent])
+}
+
+model PolicyVersion {
+  id               String         @id @default(cuid())
+  policyDocumentId String
+  version          Int
+  effectiveDate    String?
+  expirationDate   String?
+  content          String
+  changeNote       String?
+  createdAt        DateTime       @default(now())
+  policyDocument   PolicyDocument @relation(fields: [policyDocumentId], references: [id], onDelete: Cascade)
+
+  @@unique([policyDocumentId, version])
+}
+
+model PolicyChunk {
+  id               String          @id @default(cuid())
+  policyDocumentId String
+  chunkText        String
+  sectionTitle     String?
+  sourcePage       Int?
+  embedding        Json?
+  embeddingModel   String?
+  createdAt        DateTime        @default(now())
+  policyDocument   PolicyDocument  @relation(fields: [policyDocumentId], references: [id], onDelete: Cascade)
+  evidenceLinks    EvidenceChunk[]
+
+  @@index([policyDocumentId])
+}
+
+model EvidenceChunk {
+  id             String         @id @default(cuid())
+  claimCaseId    String
+  documentId     String?
+  policyChunkId  String?
+  chunkText      String
+  sourcePage     Int?
+  sectionTitle   String?
+  relevanceScore Float?
+  createdAt      DateTime       @default(now())
+  claimCase      ClaimCase      @relation(fields: [claimCaseId], references: [id], onDelete: Cascade)
+  document       ClaimDocument? @relation(fields: [documentId], references: [id])
+  policyChunk    PolicyChunk?   @relation(fields: [policyChunkId], references: [id])
+
+  @@index([claimCaseId])
+}
+
+model AgentRun {
+  id              String         @id @default(cuid())
+  claimCaseId     String
+  agentName       AgentName
+  inputJson       Json?
+  outputJson      Json?
+  confidenceScore Float?
+  status          AgentRunStatus @default(pending)
+  errorMessage    String?
+  createdAt       DateTime       @default(now())
+  completedAt     DateTime?
+  claimCase       ClaimCase      @relation(fields: [claimCaseId], references: [id], onDelete: Cascade)
+
+  @@index([claimCaseId, createdAt])
+}
+
+model VerificationResult {
+  id                  String    @id @default(cuid())
+  claimCaseId         String    @unique
+  supportedClaims     Json?
+  unsupportedClaims   Json?
+  weakEvidenceItems   Json?
+  contradictions      Json?
+  reliabilityScore    Float
+  humanReviewRequired Boolean   @default(false)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  claimCase           ClaimCase @relation(fields: [claimCaseId], references: [id], onDelete: Cascade)
+}
+
+model AppealDraft {
+  id              String    @id @default(cuid())
+  claimCaseId     String
+  draftText       String
+  evidenceUsed    Json?
+  warnings        String[]  @default([])
+  completenessScore Float?
+  version         Int       @default(1)
+  llmEnhanced     Boolean   @default(false)
+  createdAt       DateTime  @default(now())
+  claimCase       ClaimCase @relation(fields: [claimCaseId], references: [id], onDelete: Cascade)
+
+  @@index([claimCaseId])
+}
+
+model WorkQueueItem {
+  id             String         @id @default(cuid())
+  organizationId String
+  claimCaseId    String?
+  title          String
+  priority       QueuePriority  @default(medium)
+  status         WorkItemStatus @default(open)
+  slaDueAt       DateTime?
+  assigneeId     String?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  organization   Organization   @relation(fields: [organizationId], references: [id])
+  claimCase      ClaimCase?     @relation(fields: [claimCaseId], references: [id])
+  assignee       User?          @relation("WorkAssignee", fields: [assigneeId], references: [id])
+
+  @@index([organizationId, status, slaDueAt])
+}
+
+model PriorAuthCase {
+  id             String          @id @default(cuid())
+  organizationId String
+  facilityId     String?
+  payerName      String
+  procedureCode  String
+  diagnosisCodes String[]        @default([])
+  status         PriorAuthStatus @default(draft)
+  criteriaMet    Json?
+  missingItems   String[]        @default([])
+  notes          String?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  organization   Organization    @relation(fields: [organizationId], references: [id])
+  facility       Facility?       @relation(fields: [facilityId], references: [id])
+
+  @@index([organizationId, status])
+}
+
+model HumanFeedback {
+  id             String       @id @default(cuid())
+  organizationId String
+  claimCaseId    String
+  userId         String?
+  rating         Int
+  labelCorrect   Boolean?
+  notes          String?
+  goldDenialCategory String?
+  createdAt      DateTime     @default(now())
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  claimCase      ClaimCase    @relation(fields: [claimCaseId], references: [id])
+  user           User?        @relation(fields: [userId], references: [id])
+
+  @@index([organizationId, createdAt])
+}
+
+model AppealOutcome {
+  id               String        @id @default(cuid())
+  organizationId   String
+  claimCaseId      String
+  status           OutcomeStatus @default(pending)
+  recoveredAmount  Float?
+  aiRecommended    Boolean       @default(true)
+  humanApproved    Boolean       @default(false)
+  notes            String?
+  closedAt         DateTime?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  organization     Organization  @relation(fields: [organizationId], references: [id])
+  claimCase        ClaimCase     @relation(fields: [claimCaseId], references: [id])
+
+  @@index([organizationId, status])
+}
+
+model IntegrationConfig {
+  id             String       @id @default(cuid())
+  organizationId String
+  kind           String
+  enabled        Boolean      @default(false)
+  config         Json?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  @@unique([organizationId, kind])
+}
+
+model SiemEvent {
+  id             String       @id @default(cuid())
+  organizationId String
+  severity       String
+  eventType      String
+  message        String
+  payload        Json?
+  delivered      Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  @@index([organizationId, createdAt])
+}
+
+model AuditEvent {
+  id             String        @id @default(cuid())
+  organizationId String
+  claimCaseId    String?
+  userId         String?
+  action         String
+  details        Json?
+  immutableHash  String?
+  createdAt      DateTime      @default(now())
+  organization   Organization  @relation(fields: [organizationId], references: [id])
+  claimCase      ClaimCase?    @relation(fields: [claimCaseId], references: [id])
+  user           User?         @relation(fields: [userId], references: [id])
+
+  @@index([organizationId, createdAt])
+  @@index([claimCaseId])
+}

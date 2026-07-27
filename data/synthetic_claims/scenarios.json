@@ -1,0 +1,1014 @@
+[
+  {
+    "id": "PP-001",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 1",
+    "claimAmount": 435,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Prior authorization not on file",
+    "clinicalNote": "Advanced imaging ordered. Prior authorization number not documented.",
+    "expectedDenialCategory": "missing_prior_auth",
+    "expectedMissingItems": [
+      "matching payer policy evidence"
+    ],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-002",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 2",
+    "claimAmount": 470,
+    "icdCodes": [
+      "R51.9"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Coding mismatch",
+    "clinicalNote": "Procedure documented without clear diagnosis pairing support.",
+    "expectedDenialCategory": "coding_mismatch",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-003",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 3",
+    "claimAmount": 505,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Timely filing limit exceeded",
+    "clinicalNote": "Claim submitted after payer timely filing window.",
+    "expectedDenialCategory": "timely_filing",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-004",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 4",
+    "claimAmount": 540,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Member eligibility inactive on date of service",
+    "clinicalNote": "Eligibility check failed for date of service.",
+    "expectedDenialCategory": "eligibility",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-005",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 5",
+    "claimAmount": 575,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Medical necessity not established",
+    "clinicalNote": "Lower back pain for 8 weeks. Completed physical therapy and NSAID trial. No red flags. MRI ordered.",
+    "expectedDenialCategory": "medical_necessity",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "ready"
+  },
+  {
+    "id": "PP-006",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 6",
+    "claimAmount": 610,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Prior authorization not on file",
+    "clinicalNote": "Advanced imaging ordered. Prior authorization number not documented.",
+    "expectedDenialCategory": "missing_prior_auth",
+    "expectedMissingItems": [
+      "matching payer policy evidence"
+    ],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-007",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 7",
+    "claimAmount": 645,
+    "icdCodes": [
+      "R51.9"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Coding mismatch",
+    "clinicalNote": "Procedure documented without clear diagnosis pairing support.",
+    "expectedDenialCategory": "coding_mismatch",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-008",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 8",
+    "claimAmount": 680,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Timely filing limit exceeded",
+    "clinicalNote": "Claim submitted after payer timely filing window.",
+    "expectedDenialCategory": "timely_filing",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-009",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 1",
+    "claimAmount": 715,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Member eligibility inactive on date of service",
+    "clinicalNote": "Eligibility check failed for date of service.",
+    "expectedDenialCategory": "eligibility",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-010",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 2",
+    "claimAmount": 750,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Medical necessity not established",
+    "clinicalNote": "Lower back pain for 8 weeks. Completed physical therapy and NSAID trial. No red flags. MRI ordered.",
+    "expectedDenialCategory": "medical_necessity",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "ready"
+  },
+  {
+    "id": "PP-011",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 3",
+    "claimAmount": 785,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Prior authorization not on file",
+    "clinicalNote": "Advanced imaging ordered. Prior authorization number not documented.",
+    "expectedDenialCategory": "missing_prior_auth",
+    "expectedMissingItems": [
+      "matching payer policy evidence"
+    ],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-012",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 4",
+    "claimAmount": 820,
+    "icdCodes": [
+      "R51.9"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Coding mismatch",
+    "clinicalNote": "Procedure documented without clear diagnosis pairing support.",
+    "expectedDenialCategory": "coding_mismatch",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-013",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 5",
+    "claimAmount": 855,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Timely filing limit exceeded",
+    "clinicalNote": "Claim submitted after payer timely filing window.",
+    "expectedDenialCategory": "timely_filing",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-014",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 6",
+    "claimAmount": 890,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Member eligibility inactive on date of service",
+    "clinicalNote": "Eligibility check failed for date of service.",
+    "expectedDenialCategory": "eligibility",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-015",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 7",
+    "claimAmount": 925,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Medical necessity not established",
+    "clinicalNote": "Lower back pain for 8 weeks. Completed physical therapy and NSAID trial. No red flags. MRI ordered.",
+    "expectedDenialCategory": "medical_necessity",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "ready"
+  },
+  {
+    "id": "PP-016",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 8",
+    "claimAmount": 960,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Prior authorization not on file",
+    "clinicalNote": "Advanced imaging ordered. Prior authorization number not documented.",
+    "expectedDenialCategory": "missing_prior_auth",
+    "expectedMissingItems": [
+      "matching payer policy evidence"
+    ],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-017",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 1",
+    "claimAmount": 995,
+    "icdCodes": [
+      "R51.9"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Coding mismatch",
+    "clinicalNote": "Procedure documented without clear diagnosis pairing support.",
+    "expectedDenialCategory": "coding_mismatch",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-018",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 2",
+    "claimAmount": 1030,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Timely filing limit exceeded",
+    "clinicalNote": "Claim submitted after payer timely filing window.",
+    "expectedDenialCategory": "timely_filing",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-019",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 3",
+    "claimAmount": 1065,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Member eligibility inactive on date of service",
+    "clinicalNote": "Eligibility check failed for date of service.",
+    "expectedDenialCategory": "eligibility",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-020",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 4",
+    "claimAmount": 1100,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Medical necessity not established",
+    "clinicalNote": "Lower back pain for 8 weeks. Completed physical therapy and NSAID trial. No red flags. MRI ordered.",
+    "expectedDenialCategory": "medical_necessity",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "ready"
+  },
+  {
+    "id": "PP-021",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 5",
+    "claimAmount": 1135,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Prior authorization not on file",
+    "clinicalNote": "Advanced imaging ordered. Prior authorization number not documented.",
+    "expectedDenialCategory": "missing_prior_auth",
+    "expectedMissingItems": [
+      "matching payer policy evidence"
+    ],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-022",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 6",
+    "claimAmount": 1170,
+    "icdCodes": [
+      "R51.9"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Coding mismatch",
+    "clinicalNote": "Procedure documented without clear diagnosis pairing support.",
+    "expectedDenialCategory": "coding_mismatch",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-023",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 7",
+    "claimAmount": 1205,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Timely filing limit exceeded",
+    "clinicalNote": "Claim submitted after payer timely filing window.",
+    "expectedDenialCategory": "timely_filing",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-024",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 8",
+    "claimAmount": 1240,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Member eligibility inactive on date of service",
+    "clinicalNote": "Eligibility check failed for date of service.",
+    "expectedDenialCategory": "eligibility",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-025",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 1",
+    "claimAmount": 1275,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Medical necessity not established",
+    "clinicalNote": "Lower back pain for 8 weeks. Completed physical therapy and NSAID trial. No red flags. MRI ordered.",
+    "expectedDenialCategory": "medical_necessity",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "ready"
+  },
+  {
+    "id": "PP-026",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 2",
+    "claimAmount": 1310,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Prior authorization not on file",
+    "clinicalNote": "Advanced imaging ordered. Prior authorization number not documented.",
+    "expectedDenialCategory": "missing_prior_auth",
+    "expectedMissingItems": [
+      "matching payer policy evidence"
+    ],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-027",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 3",
+    "claimAmount": 1345,
+    "icdCodes": [
+      "R51.9"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Coding mismatch",
+    "clinicalNote": "Procedure documented without clear diagnosis pairing support.",
+    "expectedDenialCategory": "coding_mismatch",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-028",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 4",
+    "claimAmount": 1380,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Timely filing limit exceeded",
+    "clinicalNote": "Claim submitted after payer timely filing window.",
+    "expectedDenialCategory": "timely_filing",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-029",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 5",
+    "claimAmount": 1415,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Member eligibility inactive on date of service",
+    "clinicalNote": "Eligibility check failed for date of service.",
+    "expectedDenialCategory": "eligibility",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-030",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 6",
+    "claimAmount": 1450,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Medical necessity not established",
+    "clinicalNote": "Lower back pain for 8 weeks. Completed physical therapy and NSAID trial. No red flags. MRI ordered.",
+    "expectedDenialCategory": "medical_necessity",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "ready"
+  },
+  {
+    "id": "PP-031",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 7",
+    "claimAmount": 1485,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Prior authorization not on file",
+    "clinicalNote": "Advanced imaging ordered. Prior authorization number not documented.",
+    "expectedDenialCategory": "missing_prior_auth",
+    "expectedMissingItems": [
+      "matching payer policy evidence"
+    ],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-032",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 8",
+    "claimAmount": 1520,
+    "icdCodes": [
+      "R51.9"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Coding mismatch",
+    "clinicalNote": "Procedure documented without clear diagnosis pairing support.",
+    "expectedDenialCategory": "coding_mismatch",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-033",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 1",
+    "claimAmount": 1555,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Timely filing limit exceeded",
+    "clinicalNote": "Claim submitted after payer timely filing window.",
+    "expectedDenialCategory": "timely_filing",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-034",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 2",
+    "claimAmount": 1590,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Member eligibility inactive on date of service",
+    "clinicalNote": "Eligibility check failed for date of service.",
+    "expectedDenialCategory": "eligibility",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-035",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 3",
+    "claimAmount": 1625,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Medical necessity not established",
+    "clinicalNote": "Lower back pain for 8 weeks. Completed physical therapy and NSAID trial. No red flags. MRI ordered.",
+    "expectedDenialCategory": "medical_necessity",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "ready"
+  },
+  {
+    "id": "PP-036",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 4",
+    "claimAmount": 1660,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Prior authorization not on file",
+    "clinicalNote": "Advanced imaging ordered. Prior authorization number not documented.",
+    "expectedDenialCategory": "missing_prior_auth",
+    "expectedMissingItems": [
+      "matching payer policy evidence"
+    ],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-037",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 5",
+    "claimAmount": 1695,
+    "icdCodes": [
+      "R51.9"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Coding mismatch",
+    "clinicalNote": "Procedure documented without clear diagnosis pairing support.",
+    "expectedDenialCategory": "coding_mismatch",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-038",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 6",
+    "claimAmount": 1730,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Timely filing limit exceeded",
+    "clinicalNote": "Claim submitted after payer timely filing window.",
+    "expectedDenialCategory": "timely_filing",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-039",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 7",
+    "claimAmount": 1765,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Member eligibility inactive on date of service",
+    "clinicalNote": "Eligibility check failed for date of service.",
+    "expectedDenialCategory": "eligibility",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-040",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 8",
+    "claimAmount": 1800,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Medical necessity not established",
+    "clinicalNote": "Lower back pain for 8 weeks. Completed physical therapy and NSAID trial. No red flags. MRI ordered.",
+    "expectedDenialCategory": "medical_necessity",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "ready"
+  },
+  {
+    "id": "PP-041",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 1",
+    "claimAmount": 1835,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Prior authorization not on file",
+    "clinicalNote": "Advanced imaging ordered. Prior authorization number not documented.",
+    "expectedDenialCategory": "missing_prior_auth",
+    "expectedMissingItems": [
+      "matching payer policy evidence"
+    ],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-042",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 2",
+    "claimAmount": 1870,
+    "icdCodes": [
+      "R51.9"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Coding mismatch",
+    "clinicalNote": "Procedure documented without clear diagnosis pairing support.",
+    "expectedDenialCategory": "coding_mismatch",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-043",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 3",
+    "claimAmount": 1905,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Timely filing limit exceeded",
+    "clinicalNote": "Claim submitted after payer timely filing window.",
+    "expectedDenialCategory": "timely_filing",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-044",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 4",
+    "claimAmount": 1940,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Member eligibility inactive on date of service",
+    "clinicalNote": "Eligibility check failed for date of service.",
+    "expectedDenialCategory": "eligibility",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-045",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 5",
+    "claimAmount": 1975,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Medical necessity not established",
+    "clinicalNote": "Lower back pain for 8 weeks. Completed physical therapy and NSAID trial. No red flags. MRI ordered.",
+    "expectedDenialCategory": "medical_necessity",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "ready"
+  },
+  {
+    "id": "PP-046",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 6",
+    "claimAmount": 2010,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Prior authorization not on file",
+    "clinicalNote": "Advanced imaging ordered. Prior authorization number not documented.",
+    "expectedDenialCategory": "missing_prior_auth",
+    "expectedMissingItems": [
+      "matching payer policy evidence"
+    ],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-047",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 7",
+    "claimAmount": 2045,
+    "icdCodes": [
+      "R51.9"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Coding mismatch",
+    "clinicalNote": "Procedure documented without clear diagnosis pairing support.",
+    "expectedDenialCategory": "coding_mismatch",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-048",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 8",
+    "claimAmount": 2080,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Timely filing limit exceeded",
+    "clinicalNote": "Claim submitted after payer timely filing window.",
+    "expectedDenialCategory": "timely_filing",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-049",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 1",
+    "claimAmount": 2115,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Member eligibility inactive on date of service",
+    "clinicalNote": "Eligibility check failed for date of service.",
+    "expectedDenialCategory": "eligibility",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-050",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 2",
+    "claimAmount": 2150,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Medical necessity not established",
+    "clinicalNote": "Lower back pain for 8 weeks. Completed physical therapy and NSAID trial. No red flags. MRI ordered.",
+    "expectedDenialCategory": "medical_necessity",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "ready"
+  },
+  {
+    "id": "PP-051",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 3",
+    "claimAmount": 2185,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Prior authorization not on file",
+    "clinicalNote": "Advanced imaging ordered. Prior authorization number not documented.",
+    "expectedDenialCategory": "missing_prior_auth",
+    "expectedMissingItems": [
+      "matching payer policy evidence"
+    ],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-052",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 4",
+    "claimAmount": 2220,
+    "icdCodes": [
+      "R51.9"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Coding mismatch",
+    "clinicalNote": "Procedure documented without clear diagnosis pairing support.",
+    "expectedDenialCategory": "coding_mismatch",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-053",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 5",
+    "claimAmount": 2255,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Timely filing limit exceeded",
+    "clinicalNote": "Claim submitted after payer timely filing window.",
+    "expectedDenialCategory": "timely_filing",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-054",
+    "claimType": "denied",
+    "payerName": "Acme Health Plan",
+    "providerName": "Synthetic Provider 6",
+    "claimAmount": 2290,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Member eligibility inactive on date of service",
+    "clinicalNote": "Eligibility check failed for date of service.",
+    "expectedDenialCategory": "eligibility",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "human_review_required"
+  },
+  {
+    "id": "PP-055",
+    "claimType": "pre_submit",
+    "payerName": "Northwind Insurance",
+    "providerName": "Synthetic Provider 7",
+    "claimAmount": 2325,
+    "icdCodes": [
+      "M54.5"
+    ],
+    "cptCodes": [
+      "72148"
+    ],
+    "denialReason": "Medical necessity not established",
+    "clinicalNote": "Lower back pain for 8 weeks. Completed physical therapy and NSAID trial. No red flags. MRI ordered. Red flag: progressive neurological deficit noted.",
+    "expectedDenialCategory": "medical_necessity",
+    "expectedMissingItems": [],
+    "expectedAppealReadiness": "ready"
+  }
+]

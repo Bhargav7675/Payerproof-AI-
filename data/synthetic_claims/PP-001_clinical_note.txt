@@ -1,0 +1,8 @@
+Clinical Note Summary — Synthetic Case PP-001
+
+Patient presents with lower back pain for 3 weeks.
+No physical therapy documented.
+No NSAID trial documented.
+No red-flag symptom assessment documented.
+Assessment: nonspecific lumbar pain.
+Plan: MRI lumbar spine ordered.
